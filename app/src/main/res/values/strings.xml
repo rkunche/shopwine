@@ -1,5 +1,7 @@
 <resources>
-    <string name="app_name">Blinkit</string>
+    <string name="app_name">Winee</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!-- Google Sign-In Web Client ID (from Firebase Console) -->
+    <string name="default_web_client_id">850955731499-6j20rkguc4ma10aeov12p31q2mcuean9.apps.googleusercontent.com</string>
 </resources>

@@ -1,0 +1,41 @@
+{
+  "project_info": {
+    "project_number": "850955731499",
+    "firebase_url": "https://winee-fd90b-default-rtdb.firebaseio.com",
+    "project_id": "winee-fd90b",
+    "storage_bucket": "winee-fd90b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:850955731499:android:YOUR_APP_ID_HERE",
+        "android_client_info": {
+          "package_name": "com.example.blinkit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "850955731499-6j20rkguc4ma10aeov12p31q2mcuean9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEOXYZ..."
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "850955731499-6j20rkguc4ma10aeov12p31q2mcuean9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+

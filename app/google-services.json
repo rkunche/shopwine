@@ -1,27 +1,44 @@
 {
   "project_info": {
-    "project_number": "829003070020",
-    "firebase_url": "https://blinkit-8f3bc-default-rtdb.firebaseio.com",
-    "project_id": "blinkit-8f3bc",
-    "storage_bucket": "blinkit-8f3bc.appspot.com"
+    "project_number": "850955731499",
+    "project_id": "winee-fd90b",
+    "storage_bucket": "winee-fd90b.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:829003070020:android:80697066c083dcc00a1a11",
+        "mobilesdk_app_id": "1:850955731499:android:d1722a8df40d58e5afa06e",
         "android_client_info": {
           "package_name": "com.example.blinkit"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "850955731499-4hhq3omp7tanq5622u3bvcdd1mltp4o7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.blinkit",
+            "certificate_hash": "05be15df119dd3c9c5c6387696579993895c4802"
+          }
+        },
+        {
+          "client_id": "850955731499-6j20rkguc4ma10aeov12p31q2mcuean9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyDSBWu8liv3jeFF1t2jawqD1W1i0gi2c-0"
+          "current_key": "AIzaSyDsJKLkVunTyfKTseJ72k6O6D1F5Qv8EHA"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "850955731499-6j20rkguc4ma10aeov12p31q2mcuean9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

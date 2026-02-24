@@ -1,0 +1,261 @@
+GOOGLE SIGN-IN CONFIGURATION - COMPLETE SETUP GUIDE
+
+CURRENT STATUS:
+===============
+❌ Web Client ID not configured in strings.xml
+❌ google-services.json missing OAuth client
+⚠️  Gmail button disabled until configured
+
+
+STEP-BY-STEP FIX:
+=================
+
+STEP 1: Get Your Project ID
+---------------------------
+Your Firebase Project: blinkit-8f3bc
+Project Number: 829003070020
+Package Name: com.example.blinkit
+
+Verify in google-services.json (lines 2-4):
+✓ "project_number": "829003070020"
+✓ "project_id": "blinkit-8f3bc"
+
+
+STEP 2: Get SHA-1 Fingerprint of Your Signing Key
+---------------------------------------------------
+Android needs your app's SHA-1 fingerprint to authorize Google Sign-In.
+
+Run this command (copy entire command):
+
+./gradlew signingReport
+
+Look for output like:
+======================
+Variant: debug
+Config: debug
+Store: /Users/[username]/.android/keystore.jks
+Alias: androiddebugkey
+MD5: XX:XX:XX:...
+SHA1: AA:BB:CC:...
+SHA-256: XX:XX:XX:...
+
+
+COPY THE SHA1 VALUE
+You'll need it in Step 4
+
+
+STEP 3: Go to Firebase Console
+------------------------------
+1. Open: https://console.firebase.google.com/
+2. Login with your Google account
+3. Select project: "blinkit-8f3bc"
+4. Left sidebar → Authentication
+5. Sign-in method tab
+6. Click "Google" provider
+7. Click "Enable"
+
+
+STEP 4: Register Your App Fingerprint
+--------------------------------------
+In Firebase Console, still in Authentication → Google:
+
+1. Click: "Add Fingerprint" or "Web Configuration"
+2. Enter:
+   - Project Name: "Blinkit Android"
+   - Package Name: com.example.blinkit
+   - SHA-1 Fingerprint: [From Step 2 output]
+
+3. Save
+
+
+STEP 5: Get Your Web Client ID
+------------------------------
+After enabling Google and adding fingerprint:
+
+1. In Firebase Authentication → Google provider
+2. Look for "Web SDK configuration" section
+3. Copy the "Web Client ID" (format: xxx-xxx.apps.googleusercontent.com)
+
+OR
+
+1. Go to: Firebase Console → Project Settings (gear icon)
+2. Click: "Service Accounts" tab
+3. Click: "Generate New Private Key"
+4. Or find Web Client in OAuth 2.0 section
+
+
+STEP 6: Update strings.xml
+--------------------------
+File: app/src/main/res/values/strings.xml
+
+Change:
+    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_HERE</string>
+
+To:
+    <string name="default_web_client_id">YOUR_ACTUAL_CLIENT_ID.apps.googleusercontent.com</string>
+
+Example:
+    <string name="default_web_client_id">829003070020-abcdefghijk123456.apps.googleusercontent.com</string>
+
+
+STEP 7: Update google-services.json (Optional but Recommended)
+-------------------------------------------------------------
+File: app/google-services.json
+
+Current (lines 14-15):
+    "oauth_client": [],
+
+Should be:
+    "oauth_client": [
+      {
+        "client_id": "829003070020-abcdefghijk123456.apps.googleusercontent.com",
+        "client_type": 3
+      }
+    ],
+
+Note: client_type: 3 = Android app
+
+
+STEP 8: Build and Test
+---------------------
+1. Clean project:
+   ./gradlew clean
+
+2. Build:
+   ./gradlew build
+
+3. Install:
+   ./gradlew installDebug
+
+4. Run app:
+   - Should NOT show "Google Sign-In not configured" message
+   - Gmail button should be ENABLED (bright color, full opacity)
+
+5. Test Gmail login:
+   - Click "Sign in with Google"
+   - Google Sign-In dialog should appear
+   - Select your Google account
+   - Should login successfully
+
+
+TROUBLESHOOTING:
+================
+
+Issue: "Google Sign-In not configured" message still showing
+Fix: Check strings.xml has ACTUAL Web Client ID (not placeholder)
+
+Issue: Gmail button is grayed out/disabled
+Fix:
+  1. Check logcat for error messages
+  2. Run: ./gradlew signingReport (verify SHA-1)
+  3. Ensure SHA-1 registered in Firebase
+
+Issue: Google Sign-In dialog doesn't appear
+Fix:
+  1. Check internet connection
+  2. Verify Web Client ID format
+  3. Check logcat: adb logcat | grep GoogleSignIn
+  4. Rebuild: ./gradlew clean build
+
+Issue: Sign-in succeeds but "Exception" message appears
+Fix:
+  1. Check that SHA-1 is registered in Firebase
+  2. Verify package name matches (com.example.blinkit)
+  3. Check that Google is enabled in Authentication
+
+Issue: App crashes when clicking Gmail button
+Fix:
+  1. Verify configureGoogleSignIn() is called in onCreate
+  2. Check that googleSignInClient is initialized
+  3. Ensure binding is properly initialized
+
+
+QUICK VERIFICATION CHECKLIST:
+=============================
+
+□ Firebase project created: blinkit-8f3bc
+□ Authentication enabled
+□ Google provider enabled in Firebase
+□ SHA-1 fingerprint registered in Firebase
+□ Web Client ID obtained from Firebase
+□ strings.xml updated with actual Web Client ID
+□ google-services.json is in app/ folder
+□ google-services.json has oauth_client section (optional)
+□ Project cleaned: ./gradlew clean
+□ Project built: ./gradlew build
+□ No build errors
+□ App installed on device/emulator
+□ Gmail button is ENABLED (not grayed out)
+□ Clicking Gmail button shows Sign-In dialog
+□ Can select Google account
+□ Login succeeds
+
+
+IMPORTANT NOTES:
+================
+
+1. Web Client ID Format:
+   [PROJECT_NUMBER]-[RANDOM_STRING].apps.googleusercontent.com
+   Example: 829003070020-abcdefghijk123.apps.googleusercontent.com
+
+2. SHA-1 Fingerprint:
+   Each signing key has different SHA-1
+   Debug key: Different from release key
+   Must register both if using both
+
+3. Package Name:
+   Must match exactly: com.example.blinkit
+   Check AndroidManifest.xml: package="com.example.blinkit"
+
+4. Web Client ID Location:
+   Firebase Console → Authentication → Google → Web Configuration
+   OR
+   Firebase Console → Project Settings → Service Accounts → OAuth section
+
+5. Refresh:
+   After updating Firebase, may need to:
+   - Clear app data
+   - Rebuild: ./gradlew clean build
+   - Reinstall: ./gradlew installDebug
+
+
+FILES TO UPDATE:
+================
+
+1. app/src/main/res/values/strings.xml
+   - Update: default_web_client_id
+
+2. app/google-services.json (already present)
+   - Optional: Add oauth_client section
+
+
+REFERENCES:
+===========
+
+Firebase Console: https://console.firebase.google.com/
+Google Sign-In Setup: https://developers.google.com/identity/sign-in/android
+Firebase Auth Android: https://firebase.google.com/docs/auth/android/start
+
+
+HELP COMMANDS:
+==============
+
+Get SHA-1:
+  ./gradlew signingReport
+
+Check logs:
+  adb logcat | grep -i google
+  adb logcat | grep -i signin
+
+Clean and rebuild:
+  ./gradlew clean build
+
+Install:
+  ./gradlew installDebug
+
+View strings.xml:
+  cat app/src/main/res/values/strings.xml
+
+View google-services.json:
+  cat app/google-services.json
+

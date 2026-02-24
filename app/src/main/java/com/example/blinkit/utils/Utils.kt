@@ -52,7 +52,13 @@ object Utils {
         val currentDate = LocalDate.now()
         val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
         return currentDate.format(formatter)
+    }
 
+    fun logout(context: Context) {
+        // Sign out from Firebase
+        FirebaseAuth.getInstance().signOut()
 
+        // Clear SharedPreferences
+        SharedPreferencesManager.clearLoginData()
     }
 }

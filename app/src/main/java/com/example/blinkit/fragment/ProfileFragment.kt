@@ -11,10 +11,11 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.blinkit.R
 import com.example.blinkit.utils.Utils
-import com.example.blinkit.activity.AuthMainActivity
+import com.example.blinkit.activity.LoginActivity
 import com.example.blinkit.databinding.AddressBookLayoutBinding
 import com.example.blinkit.databinding.FragmentProfileBinding
 import com.example.blinkit.viewmodels.UserViewmodel
+import com.example.blinkit.utils.SharedPreferencesManager
 
 
 class ProfileFragment : Fragment() {
@@ -50,7 +51,10 @@ class ProfileFragment : Fragment() {
                 .setMessage("Do you want to log out ?")
                 .setPositiveButton("yes") { _, _ ->
                     viewModel.logOutUser()
-                    startActivity(Intent(requireContext(),AuthMainActivity::class.java))
+                    // Clear login data from SharedPreferences
+                    SharedPreferencesManager.clearLoginData()
+                    // Navigate to LoginActivity
+                    startActivity(Intent(requireContext(), LoginActivity::class.java))
                     requireActivity().finish()
                 }
                 .setNegativeButton("No") { _, _ ->

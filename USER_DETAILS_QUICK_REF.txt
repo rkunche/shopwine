@@ -1,0 +1,82 @@
+USER DETAILS ACTIVITY - QUICK REFERENCE
+
+FILES CREATED:
+==============
+
+1. UserDetailsActivity.kt
+   - Phone number input (10 digits validation)
+   - Camera button to capture Aadhar
+   - Gallery button to upload Aadhar
+   - Submit button saves data to SharedPreferences
+   - Marks details_completed = true
+
+2. activity_user_details.xml
+   - User greeting text
+   - Phone number EditText
+   - Aadhar image preview
+   - Camera and Gallery buttons
+   - Complete Profile button
+
+3. edittext_background.xml
+   - Styled background for EditText
+
+
+FILES MODIFIED:
+===============
+
+1. LoginActivity.kt
+   - Check areDetailsCompleted() before navigation
+   - First login → UserDetailsActivity
+   - Returning user → UsersMainActivity
+
+2. LauncherActivity.kt
+   - Check areDetailsCompleted() when logged in
+   - Route to UserDetailsActivity if needed
+
+3. SharedPreferencesManager.kt
+   - Added KEY_DETAILS_COMPLETED
+   - Added KEY_AADHAR_IMAGE_PATH
+   - Added saveAadharDetails()
+   - Added areDetailsCompleted()
+   - Added getAadharImagePath()
+   - Added getAadharPhone()
+
+4. AndroidManifest.xml
+   - Added CAMERA permission
+   - Added READ_EXTERNAL_STORAGE permission
+   - Added WRITE_EXTERNAL_STORAGE permission
+   - Registered UserDetailsActivity
+
+
+USER FLOW:
+==========
+
+FIRST TIME:
+  Gmail Login → UserDetailsActivity → Fill Phone + Aadhar → Main App
+
+RETURNING:
+  App Start → LauncherActivity → Check Details Complete → Main App (skip UserDetailsActivity)
+
+
+DATA SAVED:
+===========
+
+SharedPreferences:
+  - details_completed: true/false
+  - aadhar_image_path: /path/to/image
+  - aadhar_phone: Phone number
+  (Plus existing user data)
+
+
+READY TO BUILD:
+===============
+
+./gradlew clean build
+
+TEST:
+1. Login with Gmail for first time
+2. Complete phone and Aadhar
+3. Verify data saved
+4. Logout
+5. Login again - should skip UserDetailsActivity
+

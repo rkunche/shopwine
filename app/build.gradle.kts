@@ -42,7 +42,18 @@ android {
 
 dependencies {
 
-    implementation("com.google.firebase:firebase-database:20.3.1")
+    // Firebase Services with explicit versions (more reliable than BoM in this case)
+    implementation("com.google.firebase:firebase-analytics:21.6.1")
+    implementation("com.google.firebase:firebase-auth-ktx:22.3.0")
+    implementation("com.google.firebase:firebase-database-ktx:20.3.1")
+    implementation("com.google.firebase:firebase-storage-ktx:20.2.1")
+    implementation("com.google.firebase:firebase-messaging-ktx:23.4.1")
+
+    // Google Play Services (Auth & Phone)
+    implementation("com.google.android.gms:play-services-auth-api-phone:18.0.2")
+    implementation("com.google.android.gms:play-services-auth:20.7.0")
+
+    // Other dependencies
     implementation("androidx.activity:activity:1.8.0")
     val nav_version = "2.7.7"
     implementation("androidx.core:core-ktx:1.12.0")
@@ -64,15 +75,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-common-java8:2.7.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
 
-    //firebase
-    implementation(platform("com.google.firebase:firebase-bom:32.7.1"))
-    implementation("com.google.firebase:firebase-analytics")
-    implementation("com.google.firebase:firebase-auth-ktx")
-    implementation("com.google.android.gms:play-services-auth-api-phone:18.0.2")
-    implementation("com.google.android.gms:play-services-auth:20.7.0")
-    implementation("com.google.firebase:firebase-storage-ktx")
-    implementation("com.google.firebase:firebase-database-ktx")
-    implementation("com.google.firebase:firebase-messaging-ktx:23.4.1")
     //lottie
     val lottieVersion = "3.4.0"
       implementation("com.airbnb.android:lottie:$lottieVersion")
@@ -96,10 +98,7 @@ dependencies {
     //retrofit
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
-
-
-
-
-
-
 }
+
+
+

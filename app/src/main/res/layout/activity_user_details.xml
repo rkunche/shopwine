@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginBottom="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Complete Your Profile"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/black" />
+    </LinearLayout>
+
+    <!-- User Greeting -->
+    <TextView
+        android:id="@+id/tvUserGreeting"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hi User, Complete your profile"
+        android:textSize="14sp"
+        android:textColor="@color/grayish_blue"
+        android:layout_marginBottom="25dp" />
+
+    <!-- Phone Number Input -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Phone Number"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="8dp" />
+
+    <EditText
+        android:id="@+id/etPhoneNumber"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/edittext_background"
+        android:hint="Enter 10 digit phone number"
+        android:inputType="number"
+        android:maxLength="10"
+        android:padding="12dp"
+        android:textSize="14sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Aadhar Section -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Aadhar Photo"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Aadhar Image Preview -->
+    <ImageView
+        android:id="@+id/ivAadharPreview"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="@color/diyaGrey"
+        android:contentDescription="Aadhar Photo Preview"
+        android:scaleType="centerInside"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Image Status Text -->
+    <TextView
+        android:id="@+id/tvImageStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No image selected"
+        android:textSize="12sp"
+        android:textColor="@color/grayish_blue"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Camera Button -->
+    <Button
+        android:id="@+id/btnCaptureAadhar"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/button_background_gmail"
+        android:text="Capture from Camera"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:layout_marginBottom="10dp" />
+
+    <!-- Gallery Button -->
+    <Button
+        android:id="@+id/btnUploadAadhar"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:background="@drawable/button_background_gmail"
+        android:text="Upload from Gallery"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:layout_marginBottom="25dp" />
+
+    <!-- Submit Button -->
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/button_background_gmail"
+        android:text="Complete Profile"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:alpha="0.5"
+        android:enabled="false" />
+
+</LinearLayout>
+

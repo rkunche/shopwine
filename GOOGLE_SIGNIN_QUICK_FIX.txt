@@ -1,0 +1,69 @@
+GOOGLE SIGN-IN - QUICK FIX (3 STEPS)
+
+ISSUE: Google Sign-In not configured - Web Client ID missing
+
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Get SHA-1 Fingerprint
+──────────────────────────────
+Run this command in terminal:
+
+    ./gradlew signingReport
+
+Copy the SHA1 value from output (looks like: AA:BB:CC:DD:...)
+
+
+STEP 2: Add SHA-1 to Firebase Console
+──────────────────────────────────────
+1. Go: https://console.firebase.google.com/
+2. Select: blinkit-8f3bc project
+3. Click: Authentication (left sidebar)
+4. Click: Google provider → Enable
+5. Add your SHA-1 from Step 1
+6. Save
+
+Once saved, you should see "Web Client ID" displayed!
+
+
+STEP 3: Add Web Client ID to strings.xml
+─────────────────────────────────────────
+1. Open: app/src/main/res/values/strings.xml
+
+2. Replace this:
+   <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_HERE</string>
+
+3. With the Web Client ID from Firebase (Step 2):
+   <string name="default_web_client_id">829003070020-abcdefg.apps.googleusercontent.com</string>
+
+4. Save file
+
+
+DONE! Now build and test:
+────────────────────────
+
+    ./gradlew clean build
+    ./gradlew installDebug
+
+Test:
+- Open app
+- Gmail button should now be ENABLED (bright blue, not grayed out)
+- Click it - Google Sign-In dialog should appear
+
+
+IF STILL NOT WORKING:
+─────────────────────
+
+Check app logs:
+    adb logcat | grep -i "sign-in\|google"
+
+Most common issues:
+1. SHA-1 not registered in Firebase → Run signingReport again
+2. Wrong Web Client ID → Copy from Firebase again
+3. Wrong package name → Check AndroidManifest.xml is "com.example.blinkit"
+4. Not rebuilt → Run "gradlew clean build" again
+
+
+═══════════════════════════════════════════════════════════════
+
+For detailed guide, see: GOOGLE_SIGNIN_SETUP.txt
+
