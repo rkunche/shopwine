@@ -9,7 +9,7 @@ import com.example.blinkit.utils.SharedPreferencesManager
 class LauncherActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLauncherBinding
-
+    var temproriitem
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
